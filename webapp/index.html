@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Suzume — Flooded Rotunda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene-canvas"></canvas>
+
+    <!-- Minimal Loading Screen -->
+    <div id="loading-overlay">
+      <div class="loading-minimal">
+        <div class="loading-track">
+          <div id="loading-bar"></div>
+        </div>
+        <span id="loading-status">Loading…</span>
+      </div>
+    </div>
+
+    <!-- Subtle In-World HUD -->
+    <div id="hud" class="hidden">
+      <div id="top-bar">
+        <div id="top-controls">
+          <span id="perf-badge" class="hidden" title="Press F to toggle FPS & GPU info">60 FPS</span>
+          <button id="quality-btn" type="button" title="Cycle Graphics Quality (G)">Quality: High</button>
+          <button id="audio-btn" type="button" title="Toggle Sound (M)">Sound Off</button>
+        </div>
+      </div>
+
+      <!-- Minimal Floating Door Tooltip (Pulsating Dot + Key + Small Label) -->
+      <div id="door-prompt" class="hidden">
+        <span class="pulse-dot"></span>
+        <kbd id="door-key">E</kbd>
+        <span id="door-prompt-text">Hold · Open door</span>
+        <span id="door-close-hint" class="hidden">
+          <span class="sep">·</span>
+          <kbd>Q</kbd>
+          <span>Close</span>
+        </span>
+      </div>
+
+      <!-- Tiny Refined Bottom Controls Hint -->
+      <div id="bottom-hint">
+        <span id="look-hint">Drag to look</span>
+        <span id="look-sep" class="sep">·</span>
+        <span><kbd>WASD</kbd> Move</span>
+        <span class="sep">·</span>
+        <span><kbd>Shift</kbd> Fast</span>
+        <span class="sep">·</span>
+        <span><kbd>0</kbd> Director</span>
+      </div>
+    </div>
+
+    <!-- Subtle Offline Trailer Recording Progress Overlay (outside canvas, never in recorded video!) -->
+    <div id="rec-overlay" class="hidden">
+      <span class="rec-dot"></span>
+      <span id="rec-status">Recording Trailer… 0%</span>
+      <span class="sep">·</span>
+      <span><kbd>Esc</kbd> Cancel</span>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

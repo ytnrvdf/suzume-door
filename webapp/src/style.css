@@ -1,0 +1,404 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a182d;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f4f8fd;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#scene-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+#scene-canvas.dragging {
+  cursor: grabbing;
+}
+
+.hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+/* Minimal Loading Screen */
+#loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #091527;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.loading-minimal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 180px;
+}
+
+.loading-track {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+#loading-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6dc8ff, #f6e7c0);
+  transition: width 0.2s ease;
+}
+
+#loading-status {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(218, 234, 252, 0.68);
+}
+
+/* Clean Minimal Enter Overlay (lets the 3D scene shine behind it) */
+#start-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 18, 36, 0.26);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(10, 22, 42, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f7fbff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 8, 22, 0.35);
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+#enter-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(16, 36, 68, 0.72);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.enter-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffe39b;
+  box-shadow: 0 0 10px rgba(255, 227, 155, 0.9);
+  animation: softPulse 2s ease-in-out infinite;
+}
+
+/* Live In-World HUD */
+#hud {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+#crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 0 1.5px rgba(8, 20, 40, 0.28);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+#crosshair.interactive {
+  transform: translate(-50%, -50%) scale(1.65);
+  background: #ffe39b;
+  box-shadow: 0 0 10px rgba(255, 227, 155, 0.85);
+}
+
+#top-bar {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+#top-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#perf-badge,
+#quality-btn,
+#audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(9, 20, 38, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(242, 248, 255, 0.86);
+}
+
+#perf-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  color: rgba(164, 224, 255, 0.92);
+}
+
+#quality-btn,
+#audio-btn {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+#quality-btn:hover,
+#audio-btn:hover {
+  background: rgba(14, 34, 62, 0.56);
+}
+
+/* Unobtrusive Recording Progress Pill (outside canvas — never captured in the WebM!) */
+#rec-overlay {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(9, 16, 30, 0.72);
+  border: 1px solid rgba(255, 110, 110, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(246, 250, 255, 0.92);
+}
+
+.rec-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff4d5a;
+  box-shadow: 0 0 8px rgba(255, 77, 90, 0.9);
+  animation: recPulse 1s ease-in-out infinite;
+}
+
+@keyframes recPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.zone-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #67d8ff;
+  box-shadow: 0 0 8px rgba(103, 216, 255, 0.85);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+#zone-badge.interior .zone-dot {
+  background: #ffd788;
+  box-shadow: 0 0 8px rgba(255, 215, 136, 0.85);
+}
+
+/* Minimal Pulsating Door Tooltip — dynamically anchored to the 3D brass door handle! */
+#door-prompt {
+  position: fixed;
+  left: 50%;
+  top: 57%;
+  transform: translate(14px, -50%);
+  will-change: left, top;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(9, 20, 38, 0.56);
+  border: 1px solid rgba(255, 234, 182, 0.32);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  color: rgba(255, 249, 236, 0.94);
+  box-shadow: 0 8px 24px rgba(0, 8, 22, 0.28);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+
+#door-prompt.active {
+  border-color: rgba(255, 227, 155, 0.62);
+  background: rgba(14, 30, 56, 0.64);
+}
+
+.pulse-dot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffe39b;
+  box-shadow: 0 0 8px rgba(255, 227, 155, 0.9);
+  flex-shrink: 0;
+}
+
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 227, 155, 0.72);
+  animation: ringPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes softPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+#door-close-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(226, 238, 252, 0.78);
+}
+
+#door-close-hint.hidden {
+  display: none !important;
+}
+
+/* Crisp Minimal Keycaps */
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 17px;
+  padding: 0 5px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 4px;
+}
+
+/* Tiny Refined Bottom Controls Hint */
+#bottom-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(8, 18, 34, 0.30);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(232, 242, 255, 0.74);
+  white-space: nowrap;
+}
+
+#bottom-hint span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#bottom-hint kbd {
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  font-size: 8.5px;
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.sep {
+  opacity: 0.35;
+}

@@ -1,0 +1,8 @@
+# Blender Painted Texture Prompts (Suzume Flooded Rotunda)
+# Generated directly in Antigravity (using Gemini 4 Neon / built-in image generator).
+
+ever_after_world.png
+  Makoto Shinkai anime background painting of the "Ever-After" (Tokoyo) twilight meadow, wide panoramic horizon view. Rolling dark twilight teal-green grassy hills dotted with tiny white and soft periwinkle-violet wildflowers and leaning silvery grass plumes in the foreground. Distant misty lavender-blue mountain ridges along the horizon. Dramatic twilight sky transitioning from deep starry indigo-violet with glowing purple-magenta nebula wisps and rose-pink horizon clouds on the left, to bright twilight azure-cyan sky with sunlit cumulus clouds on the right. Crisp painterly anime brushwork, no characters, no doors, no text.
+
+mountain_valley_backdrop.png
+  Makoto Shinkai anime background painting of lush sunlit Japanese summer forested mountain ridges and layered valley hills under a crisp summer sky, soft blue-green aerial perspective mist between distant mountain ranges, vibrant emerald and olive cedar forest foliage catching warm golden afternoon sunlight, transparent/clean upper sky edge for 3D backdrop compositing, painterly anime style, no buildings, no characters, no text.

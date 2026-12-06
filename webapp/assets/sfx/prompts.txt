@@ -1,0 +1,24 @@
+# Sound Effect Generation Prompts (Suzume Flooded Rotunda)
+# Project & prompts generated using Gemini 4 Neon.
+# Audio files were originally generated with ElevenLabs Sound Effects, but usable on any audio generation platform.
+
+footstep-water.mp3 (or -1, -2, -3)
+  Single slow soft footstep splashing gently in ankle-deep shallow water on stone tiles, quiet abandoned outdoor courtyard, subtle natural ripples, no music.
+
+footstep-interior.mp3 (or -1, -2, -3)
+  Single slow soft sneaker footstep on dusty concrete floor with light grit and subtle echo inside an empty abandoned building hallway.
+
+door-knob.mp3
+  Close-up antique brass doorknob turning slowly with a soft metallic click and gentle wooden latch release.
+
+door-open.mp3
+  Old weathered wooden door slowly creaking open on rusty iron hinges in a quiet open-air courtyard, gentle resonant wood groan.
+
+door-close.mp3
+  Old weathered wooden door slowly creaking shut and finishing with a soft hollow wooden thud and latch click.
+
+ambient-courtyard.mp3 (optional)
+  Quiet Japanese summer afternoon ambience in an abandoned outdoor hot spring courtyard, gentle warm breeze, very distant cicadas, subtle lapping shallow water.
+
+ambient-interior.mp3 (optional)
+  Quiet hollow room tone inside an abandoned concrete resort hallway, faint breeze through broken windows, very soft occasional water drip.

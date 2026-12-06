@@ -1,0 +1,30 @@
+# Blender binary & backup files
+*.blend
+*.blend1
+*.blend2
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local renders & copyrighted/local reference stills
+renders/
+references/
+
+# Local-only helper scripts & AI agent instructions (machine-specific)
+*.ps1
+AGENTS.local.md
+CLAUDE.local.md
+
+# Webapp dependencies, build outputs & large exported GLB (hosted on GitHub Releases)
+webapp/node_modules/
+webapp/dist/
+webapp/public/models/suzume_scene.glb
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
